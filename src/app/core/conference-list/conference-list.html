@@ -1,0 +1,28 @@
+<h1>List des Conferences </h1>
+<input type="text" [(ngModel)]="searchItem" placeholder="Search by conference">
+<div class="container-fluid d-flex flex-wrap justify-content-center">
+    @for (conf of filter(); track conf.id) {
+        @if(conf.nbPlaces > 0) {
+            <div class="card" style="width: 18rem;">
+            <img class="card-img-top" src={{conf.imageUrl}} alt="conf_image">
+            <div class="card-body">
+                <h5 class="card-title">{{conf.titre | uppercase}}</h5>
+                <p class="card-text">date: {{conf.date | date: "dd/mm/yyyy"}}</p>
+                <p class="card-text">{{conf.category}}</p>
+                <a href="#" class="btn btn-primary" (click)="addToFavorites(conf)">Add to favorites</a>
+                 <a href="#" class="btn btn-primary" (click)="addLike(conf)">Like ({{conf.nbLikes}})</a>
+            </div>
+            </div>
+        }
+    }@empty {
+        <h2>Pas de conferences  </h2>
+    }
+</div>
+<div>
+    <h2>Conferences favorites</h2>
+    <ul>
+        @for(conf of favList; track conf.id) {
+            <li>{{conf.titre}}</li>
+        }
+    </ul>
+</div>
