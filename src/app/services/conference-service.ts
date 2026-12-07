@@ -3,7 +3,7 @@ import { Conference } from '../Model/conference';
 
 @Injectable({ providedIn: 'root' })
 export class ConferenceService {
-  readonly conferences = signal<Conference[]>([{
+  readonly confList = signal<Conference[]>([{
 
     id: 1,
 
@@ -96,4 +96,14 @@ export class ConferenceService {
     },
 
   ]);
+
+  getConfList(): Conference[] {
+    return this.confList();
+  }
+
+  addLike(id: number): void {
+    this.confList.update(conferences =>
+      conferences.map(conf => conf.id === id ? { ...conf, nbLikes: conf.nbLikes + 1 } : conf)
+    );
+  }
 }

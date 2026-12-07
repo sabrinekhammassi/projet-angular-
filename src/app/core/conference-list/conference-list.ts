@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Conference } from '../../Model/conference';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +14,8 @@ export class ConferenceList {
   x=signal(2);
   searchItem='';
   favList=signal<Conference[]>([]);
-  readonly confList = inject(ConferenceService).conferences;
+  private readonly conferenceService = inject(ConferenceService);
+  readonly confList = computed(() => this.conferenceService.getConfList());
   constructor() {
     console.log(this.x());
     this.x.set(3);
@@ -31,8 +32,7 @@ export class ConferenceList {
   }
 
 addLike(id: number) {
-  this.confList.update(
-    confs =>confs.map(c =>c.id === id? { ...c, nbLikes: c.nbLikes + 1 }: c));
+  this.conferenceService.addLike(id);
 }
 
   filter() {

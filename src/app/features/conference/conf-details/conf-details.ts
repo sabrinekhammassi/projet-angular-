@@ -11,9 +11,9 @@ import { ConferenceService } from '../../../services/conference-service';
   styleUrl: './conf-details.css',
 })
 export class ConfDetails {
-  private readonly conferences = inject(ConferenceService).conferences;
+  private readonly conferenceService = inject(ConferenceService);
   private readonly params = toSignal(inject(ActivatedRoute).paramMap);
   readonly conference = computed(() =>
-    this.conferences().find(conf => String(conf.id) === this.params()?.get('id'))
+    this.conferenceService.getConfList().find(conf => String(conf.id) === this.params()?.get('id'))
   );
 }

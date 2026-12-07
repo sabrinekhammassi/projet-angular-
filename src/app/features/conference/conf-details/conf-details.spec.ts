@@ -30,7 +30,7 @@ describe('ConfDetails', () => {
 
   it('should keep likes when opening conference details', async () => {
     const service = TestBed.inject(ConferenceService);
-    const originalLikes = service.conferences()[0].nbLikes;
+    const originalLikes = service.getConfList()[0].nbLikes;
     const harness = await RouterTestingHarness.create('/conferences');
     const buttons = harness.routeNativeElement!.querySelectorAll<HTMLButtonElement>('app-card button');
     buttons[1].click();
