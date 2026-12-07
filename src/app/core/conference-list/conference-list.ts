@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Conference } from '../../Model/conference';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,13 +14,13 @@ export class ConferenceList {
   x=signal(2);
   searchItem='';
   favList=signal<Conference[]>([]);
-  private readonly conferenceService = inject(ConferenceService);
-  readonly confList = computed(() => this.conferenceService.getConfList());
-  constructor() {
+  readonly confList = signal<Conference[]>([]);
+  constructor(private confService: ConferenceService) {
     console.log(this.x());
     this.x.set(3);
     console.log(this.x());
     this.x.update(x => x + 1);
+    this.confList.set(this.confService.getConfList());
     console.log(this.x());
   }
   addToFavorites(conf:Conference) {
@@ -32,7 +32,8 @@ export class ConferenceList {
   }
 
 addLike(id: number) {
-  this.conferenceService.addLike(id);
+  this.confService.addLike(id);
+  this.confList.set(this.confService.getConfList());
 }
 
   filter() {
