@@ -9,7 +9,7 @@ import { ConferenceList } from '../conference-list/conference-list';
 })
 export class Home {
   SiteName:String="site";
-  imageSrc="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAHeGU8v0RuzwtFJ43PWEzCe1WdALsPXpTmznvIU_qosKWlKvV3iILWvQ&s=10";
+  imageSrc="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPu2_0EgmSBtQgUjMDGXd6iDHBzIoXY56ATjDVYx8Log&s=10";
   clickme(){
     return alert("Button clicked!");
   }

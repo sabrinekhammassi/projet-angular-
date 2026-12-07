@@ -1,0 +1,8 @@
+.conference-details {
+  max-width: 48rem;
+}
+
+.conference-details img {
+  max-height: 24rem;
+  object-fit: cover;
+}

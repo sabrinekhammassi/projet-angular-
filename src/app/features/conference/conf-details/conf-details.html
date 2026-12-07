@@ -1,0 +1,29 @@
+<section class="container py-4">
+  @if (conference(); as conf) {
+    <article class="card conference-details mx-auto">
+      <img class="card-img-top" [src]="conf.imageUrl" [alt]="conf.titre">
+      <div class="card-body">
+        <h1 class="card-title">{{ conf.titre }}</h1>
+        <p>{{ conf.description }}</p>
+        <dl class="row">
+          <dt class="col-sm-4">Date</dt>
+          <dd class="col-sm-8">{{ conf.date | date: 'dd/MM/yyyy' }}</dd>
+          <dt class="col-sm-4">Lieu</dt>
+          <dd class="col-sm-8">{{ conf.lieu }}</dd>
+          <dt class="col-sm-4">Prix</dt>
+          <dd class="col-sm-8">{{ conf.prix }} DT</dd>
+          <dt class="col-sm-4">Catégorie</dt>
+          <dd class="col-sm-8">{{ conf.category }}</dd>
+          <dt class="col-sm-4">Places disponibles</dt>
+          <dd class="col-sm-8">{{ conf.nbPlaces }}</dd>
+          <dt class="col-sm-4">Likes</dt>
+          <dd class="col-sm-8">{{ conf.nbLikes }}</dd>
+        </dl>
+      </div>
+    </article>
+  } @else {
+    <h1>Conférence introuvable</h1>
+    <p>Aucune conférence ne correspond à cette adresse.</p>
+  }
+  <a routerLink="/conferences" class="btn btn-outline-primary mt-3">Retour aux conférences</a>
+</section>

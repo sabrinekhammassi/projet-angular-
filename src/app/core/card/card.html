@@ -1,0 +1,12 @@
+<div class="card" style="width: 18rem;">
+            <img class="card-img-top" [src]="conf().imageUrl" [alt]="conf().titre">
+            <div class="card-body">
+                <h5 class="card-title">{{conf().titre | uppercase}}</h5>
+                <p class="card-text">date: {{conf().date | date: "dd/MM/yyyy"}}</p>
+                <p class="card-text">{{conf().category}}</p>
+                <a class="btn btn-outline-primary" [routerLink]="['/conferences', conf().id]">Détails</a>
+                <button type="button" class="btn btn-primary" (click)="addToFavoritesFromCard.emit(conf())">Add to favorites</button>
+                 <button type="button" class="btn btn-primary" (click)="likerFromCard.emit(conf().id)">Like ({{conf().nbLikes}})</button>
+            </div>
+           <!--<h1>Signal value: {{x()}}</h1>-->
+</div>
