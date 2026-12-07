@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../../app.routes';
 import { ConfDetails } from './conf-details';
-import { ConferenceService } from '../conference.service';
+import { ConferenceService } from '../../../services/conference-service';
 
 describe('ConfDetails', () => {
   beforeEach(() => {

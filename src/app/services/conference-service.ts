@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Conference } from '../../Model/conference';
+import { Conference } from '../Model/conference';
 
 @Injectable({ providedIn: 'root' })
 export class ConferenceService {

@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ConferenceService } from '../conference.service';
+import { ConferenceService } from '../../../services/conference-service';
 
 @Component({
   selector: 'app-conf-details',

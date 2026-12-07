@@ -3,7 +3,7 @@ import { Conference } from '../../Model/conference';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Card } from '../card/card';
-import { ConferenceService } from '../../features/conference/conference.service';
+import { ConferenceService } from '../../services/conference-service';
 @Component({
   imports: [CommonModule,FormsModule,Card],
   selector: 'app-conference-list',
